@@ -1,0 +1,139 @@
+<meta name='viewport' content='width=device-width, initial-scale=1'/><!DOCTYPE html>
+<html lang="fa" dir="rtl">
+<head>
+<meta charset="UTF-8">
+<title>معمار کوچک</title>
+
+<style>
+body{
+font-family:tahoma;
+background:#81ecec;
+text-align:center;
+padding:30px;
+}
+.box{
+background:white;
+max-width:450px;
+margin:auto;
+padding:25px;
+border-radius:25px;
+box-shadow:0 0 15px gray;
+}
+button{
+display:block;
+width:80%;
+margin:10px auto;
+padding:12px;
+font-size:18px;
+border:0;
+border-radius:15px;
+background:#6c5ce7;
+color:white;
+}
+button:hover{
+background:#4834d4;
+}
+#score{
+color:#e17055;
+font-size:22px;
+}
+</style>
+
+</head>
+
+<body>
+
+<div class="box">
+
+<h1>🏠 معمار کوچک</h1>
+<h2 id="question"></h2>
+
+<div id="answers"></div>
+
+<p id="score">⭐ امتیاز: 0</p>
+
+</div>
+
+
+<script>
+
+let score=0;
+let step=0;
+
+let game=[
+
+{q:"طول مستطیل ۵ و عرض آن ۳ است. محیط؟",
+a:["۸","۱۶","۱۵"],c:1},
+
+{q:"طول مربع ۴ است. مساحت؟",
+a:["۸","۱۲","۱۶"],c:2},
+
+{q:"طول مستطیل ۶ و عرض آن ۲ است. مساحت؟",
+a:["۱۲","۱۶","۸"],c:0},
+
+{q:"محیط مربع با ضلع ۷ چند است؟",
+a:["۱۴","۲۸","۴۹"],c:1},
+
+{q:"مساحت مستطیل ۹×۳ چند است؟",
+a:["۲۷","۱۲","۱۸"],c:0}
+
+];
+
+
+function show(){
+
+if(step==game.length){
+
+document.querySelector(".box").innerHTML=
+"<h1>🎉 پایان بازی</h1><h2>امتیاز شما: "+score+" ⭐</h2>";
+
+return;
+
+}
+
+let x=game[step];
+
+document.getElementById("question").innerHTML=x.q;
+
+let text="";
+
+x.a.forEach((a,i)=>{
+
+text+=`<button onclick="check(${i})">${a}</button>`;
+
+});
+
+document.getElementById("answers").innerHTML=text;
+
+}
+
+
+function check(i){
+
+if(i==game[step].c){
+
+score+=10;
+alert("آفرین! درست حل کردی 🏆");
+
+}else{
+
+alert("اشتباه بود 🙂 دوباره تمرین کن");
+
+}
+
+step++;
+
+document.getElementById("score").innerHTML=
+"⭐ امتیاز: "+score;
+
+show();
+
+}
+
+
+show();
+
+</script>
+
+</body>
+</html>
